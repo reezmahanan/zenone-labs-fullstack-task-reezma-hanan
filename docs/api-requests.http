@@ -1,0 +1,83 @@
+### TaskFlow API Requests (VS Code REST Client / IntelliJ HTTP Client)
+### Replace placeholder variables before running.
+
+@baseUrl = http://localhost:8080/api
+@token = replace-with-jwt-from-login
+
+### 1. Register a new user
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "name": "Jane Doe",
+  "email": "jane@example.com",
+  "password": "StrongPassword123!"
+}
+
+### 2. Login and obtain JWT token
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "jane@example.com",
+  "password": "StrongPassword123!"
+}
+
+### 3. Get current authenticated user
+GET {{baseUrl}}/auth/me
+Authorization: Bearer {{token}}
+
+### 4. Logout (stateless JWT — discard token on client)
+POST {{baseUrl}}/auth/logout
+Authorization: Bearer {{token}}
+
+### 5. Create a task
+POST {{baseUrl}}/tasks
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Complete internship assessment",
+  "description": "Verify end-to-end authentication and task CRUD flows",
+  "status": "TODO",
+  "priority": "HIGH",
+  "dueDate": "2026-12-31"
+}
+
+### 6. List tasks (filtering, search, sorting, pagination)
+GET {{baseUrl}}/tasks?status=TODO&priority=HIGH&search=internship&page=0&size=10&sortBy=dueDate&sortDir=asc
+Authorization: Bearer {{token}}
+
+### 7. Get dashboard summary
+GET {{baseUrl}}/tasks/summary
+Authorization: Bearer {{token}}
+
+### 8. Get task by ID
+GET {{baseUrl}}/tasks/1
+Authorization: Bearer {{token}}
+
+### 9. Update task
+PUT {{baseUrl}}/tasks/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Complete internship assessment",
+  "description": "All backend and frontend tests passing",
+  "status": "IN_PROGRESS",
+  "priority": "HIGH",
+  "dueDate": "2026-12-31"
+}
+
+### 10. Update task status only
+PATCH {{baseUrl}}/tasks/1/status
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "status": "COMPLETED"
+}
+
+### 11. Delete task
+DELETE {{baseUrl}}/tasks/1
+Authorization: Bearer {{token}}

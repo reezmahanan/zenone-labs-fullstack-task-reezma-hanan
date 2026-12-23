@@ -1,0 +1,28 @@
+# Environment files (never commit real secrets)
+.env
+.env.*
+!.env.example
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+
+# Build outputs & dependencies
+backend/target/
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# IDE & OS metadata
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Logs & temporary files
+*.log
+backend/HELP.md
+.github/modernize/
+backend/.github/modernize/
