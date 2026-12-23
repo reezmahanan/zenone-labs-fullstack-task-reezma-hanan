@@ -1,20 +1,20 @@
-import { CheckSquare, ShieldCheck, Zap, BarChart3 } from 'lucide-react';
+import { CheckSquare, ListChecks, SlidersHorizontal, CalendarClock } from 'lucide-react';
 
 const HIGHLIGHTS = [
   {
-    icon: ShieldCheck,
-    title: 'Secure by design',
-    description: 'JWT authentication with BCrypt hashing and strict per-user data isolation.',
+    icon: ListChecks,
+    title: 'Manage every task effortlessly',
+    description: 'Create, edit, prioritize, and track tasks from To Do through Completed in one place.',
   },
   {
-    icon: Zap,
-    title: 'Fast task workflows',
-    description: 'Instant filtering, search, sorting, and one-click status updates.',
+    icon: SlidersHorizontal,
+    title: 'Find what you need fast',
+    description: 'Filter by status or priority, search by title, sort by due date, and update statuses inline.',
   },
   {
-    icon: BarChart3,
-    title: 'Clear daily focus',
-    description: 'Real-time dashboard metrics highlighting priorities and upcoming deadlines.',
+    icon: CalendarClock,
+    title: 'Stay ahead of deadlines',
+    description: 'See live task counts, overdue alerts, upcoming deadlines, and recent activity on your dashboard.',
   },
 ];
 
@@ -38,7 +38,7 @@ export function AuthLayout({ title, subtitle, children, footer }) {
               Organize work clearly. Ship what matters.
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-300">
-              A focused task management workspace built for ZenOne Labs internship engineering workflows.
+              Your personal workspace to plan tasks, track progress, and hit every deadline without the clutter.
             </p>
           </div>
 
@@ -58,7 +58,7 @@ export function AuthLayout({ title, subtitle, children, footer }) {
         </div>
 
         <p className="relative text-xs text-slate-500">
-          © {new Date().getFullYear()} ZenOne Labs · TaskFlow
+          © {new Date().getFullYear()} TaskFlow
         </p>
       </aside>
 
