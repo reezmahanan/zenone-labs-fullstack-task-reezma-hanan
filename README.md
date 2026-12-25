@@ -6,6 +6,20 @@ It pairs a layered **Spring Boot 4.2.1 / Spring Security 7 / PostgreSQL 17** RES
 
 ---
 
+## Live Deployment & Demo Access
+
+| Service | URL |
+| --- | --- |
+| **Frontend** | _Add deployed Vercel / Netlify URL here_ |
+| **Backend API** | _Add deployed Render / Railway URL here_ |
+
+### Demo Credentials
+> _Register a demo account on the live app and replace the placeholders below before final submission._
+- **Email:** `demo@example.com`
+- **Password:** `replace-with-demo-password`
+
+---
+
 ## Features
 
 ### Authentication & Security
@@ -174,6 +188,22 @@ npm install
 npm run dev
 ```
 Frontend runs at `http://localhost:5173`.
+
+### 4. Run Full Stack with Docker Compose
+Make sure `.env` is configured at the project root (copied from `.env.example`), then run:
+
+```bash
+docker compose up --build
+```
+
+- Frontend: `http://localhost:5173`
+- Backend API: `http://localhost:8080/api`
+- PostgreSQL 17: `localhost:5432`
+
+To stop containers:
+```bash
+docker compose down
+```
 
 ---
 
