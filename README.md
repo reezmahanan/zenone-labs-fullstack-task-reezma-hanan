@@ -232,7 +232,21 @@ npm run build
 ---
 
 ## Screenshots
-_Add screenshots of Login, Dashboard, All Tasks, Create/Edit Task, and Profile pages before final submission._
+
+### Login Page
+![Login Page](screenshots/login.png)
+
+### Registration Page
+![Registration Page](screenshots/registeration.png)
+
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### All Tasks
+![All Tasks](screenshots/all%20task.png)
+
+### Create Task
+![Create Task](screenshots/new%20task.png)
 
 ---
 
