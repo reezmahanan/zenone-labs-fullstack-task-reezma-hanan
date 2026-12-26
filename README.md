@@ -10,13 +10,12 @@ It pairs a layered **Spring Boot 4.2.1 / Spring Security 7 / PostgreSQL 17** RES
 
 | Service | URL |
 | --- | --- |
-| **Frontend** | _Add deployed Vercel / Netlify URL here_ |
-| **Backend API** | _Add deployed Render / Railway URL here_ |
+| **Frontend** | https://zenone-labs-fullstack-task-reezma-h.vercel.app |
+| **Backend API** | https://taskflow-backend.orangedune-4255961d.centralindia.azurecontainerapps.io/api |
 
 ### Demo Credentials
-> _Register a demo account on the live app and replace the placeholders below before final submission._
-- **Email:** `demo@example.com`
-- **Password:** `replace-with-demo-password`
+- **Email:** `abi2002@gmail.com`
+- **Password:** `abi@2002`
 
 ---
 
