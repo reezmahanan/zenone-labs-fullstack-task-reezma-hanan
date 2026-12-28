@@ -53,6 +53,7 @@ It pairs a layered **Spring Boot 4.2.1 / Spring Security 7 / PostgreSQL 17** RES
 | **Database** | PostgreSQL 17 (H2 in-memory for automated tests) |
 | **Frontend** | React 19, JavaScript, Vite 7, React Router 7, Axios, Tailwind CSS v4, Lucide React |
 | **Testing** | JUnit 5, Mockito, Spring MockMvc, Vitest, React Testing Library |
+| **Deployment & DevOps** | Docker, Docker Compose, Azure Container Apps (Backend), Vercel (Frontend), Neon (PostgreSQL 17) |
 
 ---
 
@@ -61,6 +62,7 @@ It pairs a layered **Spring Boot 4.2.1 / Spring Security 7 / PostgreSQL 17** RES
 ```text
 zenone-labs-taskflow/
 ├── backend/
+│   ├── Dockerfile          # Multi-stage Java 17 build + non-root runtime
 │   └── src/main/java/com/zenone/taskflow/
 │       ├── config/         # SecurityConfig (CORS, headers, stateless chain)
 │       ├── controller/     # AuthController, TaskController
@@ -71,6 +73,10 @@ zenone-labs-taskflow/
 │       ├── security/       # JwtService, JwtAuthenticationFilter, UserDetailsService
 │       └── service/        # AuthService, TaskService
 ├── frontend/
+│   ├── Dockerfile          # Multi-stage Node 20 build + Nginx runtime
+│   ├── nginx.conf          # SPA fallback, gzip & security headers
+│   ├── vercel.json         # Vercel SPA route rewrites
+│   ├── public/_redirects   # Netlify SPA route rewrites
 │   └── src/
 │       ├── components/     # Reusable UI components & ProtectedRoute
 │       ├── context/        # AuthContext, ToastContext
@@ -82,8 +88,11 @@ zenone-labs-taskflow/
 │       └── utils/          # Constants, formatters, tokenStorage
 ├── docs/
 │   └── api-requests.http   # Ready-to-use HTTP API collection
+├── screenshots/            # Application screenshots used in this README
+├── docker-compose.yml      # Local PostgreSQL 17 + Backend + Frontend stack
 ├── .env.example
-└── .gitignore
+├── .gitignore
+└── README.md
 ```
 
 ---
@@ -119,7 +128,9 @@ Indexes: `idx_tasks_user_id`, `idx_tasks_user_status`, `idx_tasks_user_priority`
 
 ## API Documentation
 
-Base URL: `http://localhost:8080/api`
+**Base URLs:**
+- **Local:** `http://localhost:8080/api`
+- **Production:** `https://taskflow-backend.orangedune-4255961d.centralindia.azurecontainerapps.io/api`
 
 | Method | Endpoint | Auth | Description |
 | --- | --- | --- | --- |
@@ -227,7 +238,7 @@ npm run build
 ## Security Trade-Offs & Notes
 - **Stateless JWT Logout:** `POST /api/auth/logout` clears the request security context; clients immediately discard the stored Bearer token. For server-side revocation before token expiration, pair short-lived access tokens with a Redis token blocklist or rotating refresh tokens.
 - **Browser Token Storage:** The SPA stores JWTs in `localStorage` via `src/utils/tokenStorage.js`. In high-security production deployments, prefer `HttpOnly; Secure; SameSite=Lax/Strict` cookies with CSRF protection.
-- **No Secrets in Git:** Ensure `.git` is initialized inside `zenone-labs-taskflow/` (not a parent home directory) before pushing to GitHub.
+- **No Secrets in Git:** All database credentials, JWT secrets, and environment-specific origins are supplied via environment variables and excluded from version control via `.gitignore`.
 
 ---
 
@@ -255,5 +266,4 @@ npm run build
 - Task categories/tags, subtasks, and collaborative sharing.
 - Profile editing and password change workflow.
 - Database migrations with Flyway (replacing `ddl-auto=update` in production).
-- Docker Compose setup for one-command PostgreSQL + backend + frontend startup.
-- CI workflow (GitHub Actions) running Maven tests, Vitest, and production builds.
+- CI/CD workflow (GitHub Actions) running Maven tests, Vitest, Docker builds, and automated deployments.
